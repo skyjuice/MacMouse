@@ -20,7 +20,9 @@ sleep 0.4
 echo "==> Installing to $APP_DST..."
 rm -rf "$APP_DST"
 cp -R "$APP_SRC" "$APP_DST"
-codesign --force --deep --sign - "$APP_DST" >/dev/null 2>&1 || true
+if ! codesign --verify --deep --strict "$APP_DST" >/dev/null 2>&1; then
+  codesign --force --deep --sign - "$APP_DST" >/dev/null 2>&1 || true
+fi
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$APP_SRC" >/dev/null 2>&1 || true
 rm -rf "$APP_SRC"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP_DST" >/dev/null 2>&1 || true

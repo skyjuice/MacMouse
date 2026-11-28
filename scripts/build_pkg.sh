@@ -33,13 +33,24 @@ exit 0
 EOF
 chmod +x "$PKG_SCRIPTS/postinstall"
 
-pkgbuild \
-  --root "$PKG_ROOT" \
-  --scripts "$PKG_SCRIPTS" \
-  --identifier "com.macmouse.app" \
-  --version "$VERSION" \
-  --install-location "/" \
-  "$PKG_OUT" >/dev/null
+INSTALLER_IDENTITY="${APPLE_INSTALLER_IDENTITY:-}"
+if [[ -z "$INSTALLER_IDENTITY" ]]; then
+  INSTALLER_IDENTITY="$(security find-identity -v 2>/dev/null | sed -n 's/.*"\(Developer ID Installer: [^"]*\)".*/\1/p' | head -n 1 || true)"
+fi
+
+PKG_ARGS=(
+  --root "$PKG_ROOT"
+  --scripts "$PKG_SCRIPTS"
+  --identifier "com.macmouse.app"
+  --version "$VERSION"
+  --install-location "/"
+)
+if [[ -n "$INSTALLER_IDENTITY" ]]; then
+  echo "==> Signing installer package with ${INSTALLER_IDENTITY}..."
+  PKG_ARGS+=(--sign "$INSTALLER_IDENTITY" --timestamp)
+fi
+
+pkgbuild "${PKG_ARGS[@]}" "$PKG_OUT" >/dev/null
 
 rm -rf "$PKG_ROOT" "$PKG_SCRIPTS"
 echo "Created macOS installer package: $PKG_OUT"

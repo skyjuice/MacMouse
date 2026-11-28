@@ -18,4 +18,13 @@ ln -s /Applications "$STAGE_DIR/Applications"
 hdiutil create -volname "MacMouse" -srcfolder "$STAGE_DIR" -ov -format UDZO "$DMG_OUT" >/dev/null
 rm -rf "$STAGE_DIR"
 
+SIGN_IDENTITY="${APPLE_SIGN_IDENTITY:-}"
+if [[ -z "$SIGN_IDENTITY" ]]; then
+  SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -n 1 || true)"
+fi
+if [[ -n "$SIGN_IDENTITY" ]]; then
+  echo "==> Signing disk image with ${SIGN_IDENTITY}..."
+  codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG_OUT"
+fi
+
 echo "Created installer disk image: $DMG_OUT"

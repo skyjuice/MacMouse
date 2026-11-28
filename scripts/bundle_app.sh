@@ -252,8 +252,19 @@ cat > "$CONTENTS_DIR/Info.plist" <<PLIST
 </plist>
 PLIST
 
-echo "==> Ad-hoc signing ${BUNDLE_DIR}..."
-codesign --force --deep --sign - "$BUNDLE_DIR" >/dev/null 2>&1 || true
+SIGN_IDENTITY="${APPLE_SIGN_IDENTITY:-}"
+if [[ -z "$SIGN_IDENTITY" ]]; then
+  SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -n 1 || true)"
+fi
+
+if [[ -n "$SIGN_IDENTITY" ]]; then
+  echo "==> Signing ${BUNDLE_DIR} with Developer ID + Hardened Runtime (${SIGN_IDENTITY})..."
+  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$MACOS_DIR/macmouse"
+  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$BUNDLE_DIR"
+else
+  echo "==> Ad-hoc signing ${BUNDLE_DIR} (no Developer ID Application certificate found)..."
+  codesign --force --deep --sign - "$BUNDLE_DIR" >/dev/null 2>&1 || true
+fi
 
 echo "==> Built app bundle: ${BUNDLE_DIR}"
 ls -lh "$MACOS_DIR/macmouse" "$RESOURCES_DIR/AppIcon.icns" "$CONTENTS_DIR/Info.plist"
