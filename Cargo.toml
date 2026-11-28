@@ -1,0 +1,47 @@
+[package]
+name = "macmouse"
+version = "0.1.0"
+edition = "2021"
+authors = ["kimi"]
+description = "Native macOS mouse configuration, 3D button tester, gaming remapping, sensor engine, and MacBook Trackpad utility"
+license = "MIT"
+repository = "https://github.com/skyjuice/MacMouse"
+
+[dependencies]
+core-foundation = "0.10"
+core-foundation-sys = "0.8"
+core-graphics = "0.24"
+dirs = "6.0"
+libc = "0.2"
+objc2 = "0.5"
+objc2-app-kit = { version = "0.2", features = [
+    "NSApplication",
+    "NSColor",
+    "NSEvent",
+    "NSGraphics",
+    "NSMenu",
+    "NSMenuItem",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSView",
+    "NSVisualEffectView",
+    "NSWindow",
+    "NSWorkspace",
+    "NSAppearance",
+] }
+objc2-foundation = { version = "0.2", features = [
+    "NSArray",
+    "NSGeometry",
+    "NSNotification",
+    "NSObject",
+    "NSString",
+    "NSURL",
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tao = "0.30"
+tray-icon = "0.19"
+wry = "0.47"
+
+[dev-dependencies]
+tempfile = "3"
