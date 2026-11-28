@@ -8,6 +8,19 @@ MacMouse connects directly to documented public macOS frameworks (`IOKit`, `Core
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <strong>Interactive 360° 3D Mouse Model &amp; Observational Button Tester (Dark Liquid Glass)</strong><br/><br/>
+  <img src="docs/screenshots/buttons-3d-dark.png" alt="MacMouse 360-degree 3D Mouse and Button Tester in Dark Liquid Glass" width="840" />
+</p>
+
+| Point &amp; Click · Sensor Engine (Light Liquid Glass) | MacBook Trackpad &amp; Scroll Isolation | Settings · Frosted Glass &amp; Menu Bar Mode |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/pointer-sensor-light.png" alt="MacMouse Point and Click with Sensor Engine and live 1000 Hz polling sparkline" width="290" /> | <img src="docs/screenshots/trackpad-dark.png" alt="MacMouse MacBook Trackpad and automatic scroll isolation" width="290" /> | <img src="docs/screenshots/settings-frosted.png" alt="MacMouse Settings in Frosted Glass with Menu Bar mode and Launch at Login" width="290" /> |
+
+---
+
 ## What It Is
 
 MacMouse is a compact ~3.4 MB native Rust macOS utility designed for power users, gamers, and developers who switch between external mice and a MacBook Trackpad:
